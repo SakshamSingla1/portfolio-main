@@ -71,6 +71,7 @@ const CertificationsSection = ({ certifications }: CertificationsSectionProps) =
               <motion.div
                 whileHover={{ x: 4, y: -3, boxShadow: s.card }}
                 transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                data-spotlight
                 className="group rounded-xl p-5 md:p-6 flex flex-col md:flex-row md:items-center gap-4 transition-all duration-300 relative overflow-hidden"
                 style={{
                   // No backdrop-blur: unpaginated list, one card per certification —

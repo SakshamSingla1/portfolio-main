@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { useColors } from "../../../utils/theme";
-import React from "react";
+import React, { useRef } from "react";
 
 interface Props {
   title: string;
@@ -9,9 +9,14 @@ interface Props {
 
 const SectionHeading = ({ title, subtitle }: Props) => {
   const colors = useColors();
+  const ref = useRef<HTMLDivElement>(null);
+  // The oversized faded title behind the heading drifts sideways as the
+  // heading scrolls through the viewport (transform-only parallax).
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const ghostX = useTransform(scrollYProgress, [0, 1], ["-12%", "12%"]);
 
   return (
-    <div className="mb-16 md:mb-20 text-center relative">
+    <div ref={ref} className="mb-16 md:mb-20 text-center relative">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -19,11 +24,13 @@ const SectionHeading = ({ title, subtitle }: Props) => {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="inline-block relative"
       >
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-display text-[6rem] md:text-[9rem] font-bold whitespace-nowrap pointer-events-none select-none -z-10"
-          style={{ color: `${colors.neutral700}12` }}
-        >
-          {title}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none -z-10" aria-hidden>
+          <motion.div
+            className="font-display text-[6rem] md:text-[9rem] font-bold whitespace-nowrap"
+            style={{ color: `${colors.neutral700}12`, x: ghostX }}
+          >
+            {title}
+          </motion.div>
         </div>
 
         <span

@@ -48,7 +48,8 @@ const LanguagesSection = ({ languages }: LanguagesSectionProps) => {
                 <motion.div
                   whileHover={{ y: -5 }}
                   transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                  className="rounded-xl p-4 flex flex-col gap-3 transition-all duration-300"
+                  data-spotlight
+                  className="rounded-xl p-4 flex flex-col gap-3 transition-all duration-300 relative overflow-hidden"
                   style={{
                     // No backdrop-blur: unpaginated grid, one card per language —
                     // a more opaque gradient keeps the look without the per-card,

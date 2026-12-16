@@ -153,6 +153,7 @@ const EducationSection = ({ educations }: EducationSectionProps) => {
                     // this combines with a per-entry infinite pulse-ring
                     // animation and is unpaginated, so it's the same expensive
                     // animation+filter pattern repeated once per education entry.
+                    data-spotlight
                     className="rounded-2xl p-6 md:p-8 relative overflow-hidden group"
                     style={{
                       background: `linear-gradient(135deg, ${colors.neutral800}90, ${colors.neutral900}B3)`,

@@ -89,7 +89,8 @@ const ServicesSection = ({ services }: ServicesSectionProps) => {
               <motion.div
                 whileHover={{ y: -6, boxShadow: s.card }}
                 transition={{ type: "spring", stiffness: 300, damping: 24 }}
-                className="rounded-xl overflow-hidden flex flex-col transition-all duration-300"
+                data-spotlight
+                className="rounded-xl overflow-hidden flex flex-col transition-all duration-300 relative"
                 style={{
                   // No backdrop-blur: unpaginated grid, one card per service —
                   // a more opaque gradient keeps the look without the per-card,

@@ -60,6 +60,7 @@ const AchievementsSection = ({ achievements }: AchievementsSectionProps) => {
                 <motion.div
                   whileHover={{ y: -6, boxShadow: s.card }}
                   transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                  data-spotlight
                   className="rounded-xl overflow-hidden transition-all duration-500 h-full relative"
                   style={{
                     // No backdrop-blur: unpaginated grid, one card per achievement —

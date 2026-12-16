@@ -364,3 +364,61 @@
     animation: none;
   }
 }
+/* ── Cursor spotlight for content cards ─────────────────────────────────
+   Any element with [data-spotlight] gets a soft light that follows the
+   pointer while hovered. Position comes from --mx/--my, which one shared,
+   rAF-throttled pointer listener (PointerEffects.tsx) writes onto the
+   hovered card only, so there is no per-card JS and no React re-render.
+   The caller supplies position:relative (all current call sites do). */
+[data-spotlight] {
+  isolation: isolate;
+}
+[data-spotlight]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), hsl(var(--primary) / 0.18), transparent 45%);
+}
+[data-spotlight]:hover::after {
+  opacity: 1;
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  [data-spotlight]::after { display: none; }
+}
+
+/* ── Trailing cursor ring (PointerEffects.tsx) ──────────────────────────
+   Decorative only: the system cursor stays visible. Mouse/trackpad only. */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 9999px;
+  border: 1.5px solid hsl(var(--primary) / 0.55);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.3s ease, width 0.25s ease, height 0.25s ease, margin 0.25s ease,
+    background-color 0.25s ease, border-color 0.25s ease;
+  will-change: transform;
+}
+.cursor-ring.is-visible { opacity: 1; }
+.cursor-ring.is-hovering {
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  background-color: hsl(var(--primary) / 0.1);
+  border-color: hsl(var(--primary) / 0.8);
+}
+.cursor-ring.is-pressed {
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+}
