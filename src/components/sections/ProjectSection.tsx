@@ -75,6 +75,7 @@ const ProjectCard = React.memo(({ project, idx, colors }: {
         onMouseMove={handleCardMouseMove}
         onMouseLeave={resetCardTilt}
         style={{ rotateX, rotateY, transformPerspective: 1200 }}
+        data-spotlight
         className={`glass-card overflow-hidden group flex flex-col ${idx % 2 === 0 ? "lg:flex-row" : "lg:flex-row-reverse"}`}
       >
         <div className="card-glow w-72 h-72 -top-20 -left-20" />

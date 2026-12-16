@@ -69,6 +69,7 @@ const PublicationsSection = ({ publications }: PublicationsSectionProps) => {
                                     return (
                                     <FadeInView key={pub.id} delay={idx * 0.08}>
                                         <div
+                                            data-spotlight
                                             className="rounded-xl p-5 transition-all duration-300 relative overflow-hidden"
                                             style={{
                                                 // No backdrop-blur: unpaginated list, one card per publication —
